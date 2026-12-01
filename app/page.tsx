@@ -1,10 +1,13 @@
 import Image from "next/image";
 import styles from "./page.module.css";
+import { getConfig } from "../lib/config";
 
 export default function Home() {
+  const config = getConfig();
   return (
     <div className={styles.page}>
       <main className={styles.main}>
+        <p data-testid="config-banner">{config.bannerText}</p>
         <Image
           className={styles.logo}
           src="/next.svg"
